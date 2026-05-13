@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: banking-status-deployment
+  namespace: banking-system
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: banking-status
+  template:
+    metadata:
+      labels:
+        app: banking-status
+    spec:
+      containers:
+        - name: banking-status
+          image: guilhermecjusto/banking-status:latest
+          ports:
+            - containerPort: 8081
+          env:
+            - name: QUARKUS_DATASOURCE_USERNAME
+              value: "joao"
+            - name: QUARKUS_DATASOURCE_PASSWORD
+              value: "joao"
+            - name: QUARKUS_DATASOURCE_HOST
+              value: "postgres-service"
+            - name: QUARKUS_DATASOURCE_PORT
+              value: "5432"
+            - name: QUARKUS_KAFKA_SERVER
+              value: "kafka"
+            - name: QUARKUS_KAFKA_PORT
+              value: "9092"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: banking-status-service
+  namespace: banking-system
+spec:
+  selector:
+    app: banking-status
+  ports:
+    - protocol: TCP
+      port: 8081
+      targetPort: 8081

@@ -3,6 +3,8 @@ package br.com.alura.domain;
 import br.com.alura.enums.SituacaoCadastral;
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "agencia")
 public class Agencia {
@@ -16,6 +18,9 @@ public class Agencia {
     @Column(name = "situacao_cadastral")
     @Enumerated(EnumType.STRING)
     private SituacaoCadastral situacaoCadastral;
+
+    @Column(name = "data_atualizacao")
+    private LocalDateTime dataAtualizacao;
 
     public Long getId() {
         return id;
@@ -39,5 +44,13 @@ public class Agencia {
 
     public void setSituacaoCadastral(SituacaoCadastral situacaoCadastral) {
         this.situacaoCadastral = situacaoCadastral;
+    }
+
+    public LocalDateTime getDataAtualizacao() {
+        return dataAtualizacao;
+    }
+
+    public void setDataAtualizacao(LocalDateTime dataAtualizacao) {
+        this.dataAtualizacao = dataAtualizacao;
     }
 }
